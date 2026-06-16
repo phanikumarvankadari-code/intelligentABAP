@@ -1,0 +1,33 @@
+# Credentials & Secrets
+.env
+.env.local
+.env.*.local
+
+# MCP local configuration
+.mcp.json
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Temporary files
+.tmp/
+*.tmp
+
+# Node modules (if added in future)
+node_modules/
+package-lock.json
+
+# Build artifacts
+dist/
+build/

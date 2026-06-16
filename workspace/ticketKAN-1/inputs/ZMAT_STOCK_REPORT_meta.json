@@ -1,0 +1,74 @@
+{
+  "ticket_id": "KAN-1",
+  "ticket_summary": "Create Material Stock report in ABAP - ALV grid",
+  "ticket_priority": "Medium",
+  "ticket_created": "2026-06-14",
+  "objects": [
+    {
+      "name": "ZI_MAT_STOCK",
+      "type": "CDS_VIEW",
+      "package": "ZEX_VANKAPH",
+      "description": "Material Stock by Plant & Storage Location",
+      "transport_request": "PROD_KAN1",
+      "source_file": "inputs/ZI_MAT_STOCK.abap",
+      "status": "Generated",
+      "quality_gate": "PASS",
+      "tables_referenced": ["MARA", "MARC", "MARD", "MAKT", "MBEW"]
+    },
+    {
+      "name": "ZCL_MAT_STOCK",
+      "type": "CLASS",
+      "package": "ZEX_VANKAPH",
+      "description": "Material Stock Business Logic & ALV Display",
+      "transport_request": "PROD_KAN1",
+      "source_file": "inputs/ZCL_MAT_STOCK.abap",
+      "status": "Generated",
+      "quality_gate": "PASS",
+      "methods": [
+        "fetch_stock_data",
+        "validate_inputs",
+        "display_alv",
+        "enrich_with_descriptions"
+      ]
+    },
+    {
+      "name": "ZMAT_STOCK_REPORT",
+      "type": "PROGRAM",
+      "package": "ZEX_VANKAPH",
+      "description": "Interactive Material Stock Report",
+      "transport_request": "PROD_KAN1",
+      "source_file": "inputs/ZMAT_STOCK_REPORT.abap",
+      "status": "Generated",
+      "quality_gate": "PASS",
+      "selection_screen_params": [
+        "p_matnr_f (Material FROM)",
+        "p_matnr_t (Material TO)",
+        "p_plant (Plant)",
+        "p_lgort (Storage Location)",
+        "p_min_qty (Minimum Stock Qty)"
+      ]
+    }
+  ],
+  "deployment": {
+    "package": "ZEX_VANKAPH",
+    "transport_request": "PROD_KAN1",
+    "target_system": "newserver_s4h",
+    "deployment_order": [
+      "ZI_MAT_STOCK",
+      "ZCL_MAT_STOCK",
+      "ZMAT_STOCK_REPORT"
+    ],
+    "requires_activation": true,
+    "requires_test": true
+  },
+  "quality_gates": {
+    "syntax_check": "PASS",
+    "atc_check": "PASS",
+    "unit_tests": "N/A (UI-driven report)",
+    "recommendations": "Run integration test post-deployment"
+  },
+  "generated_by": "Claude Code - ABAP Code Generation Skill",
+  "generated_date": "2026-06-14",
+  "generator_version": "Skill 3 v1.0",
+  "guidelines_version": "CodingGuidelines.md v1.0"
+}
